@@ -1,34 +1,48 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: frontend-deployment
+  name: backend-deployment
   labels:
-    app: frontend
+    app: backend
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: frontend
+      app: backend
   template:
     metadata:
       labels:
-        app: frontend
+        app: backend
     spec:
       containers:
-        - name: frontend
-          image: durmuhammad/rentease-frontend:v1.0
+        - name: backend
+          image: mubashirhassan/rentease-backend:v1.0
           ports:
-            - containerPort: 80
+            - containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              value: "postgresql://postgres:postgres123@postgres-service:5432/rentease"
+            - name: SECRET_KEY
+              value: "your-secret-key-change-this-in-production"
+            - name: CORS_ORIGINS
+              value: '["*"]'
+          command:
+            - uvicorn
+            - main:app
+            - --host
+            - "0.0.0.0"
+            - --port
+            - "8000"
           resources:
             requests:
               cpu: "100m"
-              memory: "64Mi"
+              memory: "128Mi"
             limits:
-              cpu: "300m"
-              memory: "256Mi"
+              cpu: "500m"
+              memory: "512Mi"
           readinessProbe:
             httpGet:
               path: /
-              port: 80
-            initialDelaySeconds: 10
+              port: 8000
+            initialDelaySeconds: 15
             periodSeconds: 10
