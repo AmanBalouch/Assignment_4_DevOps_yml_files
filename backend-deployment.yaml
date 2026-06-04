@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: durmuhammad/rentease-backend:v1.0
+          image: mubashirhassan/rentease-backend:v1.0
           ports:
             - containerPort: 8000
           env:
