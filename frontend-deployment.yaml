@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: mubashirhassan/rentease-frontend:v1.0
+          image: durmuhammad/rentease-frontend:v1.0
           ports:
             - containerPort: 80
           resources:
